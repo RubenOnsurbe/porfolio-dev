@@ -77,7 +77,7 @@ if (
 					</p>
 					<p
 						id="hero-typed"
-						class="text-xl text-white/70 mb-8 leading-relaxed"
+						class="text-xl text-white/70 mb-8 leading-relaxed min-h-[8.5rem] md:min-h-[6.5rem]"
 					>
 						Técnico Informático y Desarrollador Web apasionado por
 						crear soluciones digitales innovadoras.
@@ -616,22 +616,5 @@ if (
 			};
 			setTimeout(tick, 800);
 		});
-		// Typing effect for hero paragraph
-		const el = document.getElementById("hero-typed");
-		if (el) {
-			const full = el.textContent ?? "";
-			el.textContent = "";
-			el.classList.add("type-cursor");
-			let i = 0;
-			const type = () => {
-				if (i < full.length) {
-					el.textContent += full[i++];
-					setTimeout(type, 28 + Math.random() * 18);
-				} else {
-					setTimeout(() => el.classList.remove("type-cursor"), 1200);
-				}
-			};
-			setTimeout(type, 600);
-		}
 	</script>
 </Layout>

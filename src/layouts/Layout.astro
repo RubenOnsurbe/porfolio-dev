@@ -671,7 +671,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				const elLabel = document.getElementById(
 					"ch-label",
 				) as HTMLElement | null;
-				if (!ch) return;
+				if (!ch || matchMedia("(pointer: coarse)").matches) return;
 				let cx = -999,
 					cy = -999,
 					tx = -999,
@@ -740,7 +740,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			const canvas = document.getElementById(
 				"bg-canvas",
 			) as HTMLCanvasElement | null;
-			if (canvas) {
+			if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 				const ctx = canvas.getContext("2d")!;
 				const resize = () => {
 					canvas.width = window.innerWidth;
@@ -759,7 +759,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					op: number;
 					c: string;
 				};
-				const pts: P[] = Array.from({ length: 90 }, () => ({
+				const pts: P[] = Array.from({ length: matchMedia("(pointer: coarse), (max-width: 768px)").matches ? 40 : 90 }, () => ({
 					x: Math.random() * canvas.width,
 					y: Math.random() * canvas.height,
 					vx: (Math.random() - 0.5) * 0.45,
