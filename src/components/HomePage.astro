@@ -71,7 +71,7 @@ if (
 							href="https://www.linkedin.com/in/ruben-onsurbe-heredia-a7895a253/"
 							target="_blank"
 							rel="noopener"
-							class="magnetic px-6 py-3 bg-cyan-500/20 border border-cyan-400/50 text-white rounded-lg hover:bg-cyan-500/30 transition font-medium"
+							class="magnetic px-6 py-3 bg-cyan-500/20 border border-cyan-400/50 text-white rounded-lg hover:bg-cyan-500/30 transition font-medium neon-glow"
 						>
 							LinkedIn
 						</a>
@@ -129,11 +129,13 @@ if (
 					<!-- Glow background -->
 					<div
 						class="absolute w-72 h-96 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-3xl blur-3xl"
+						style="animation: float 4s ease-in-out infinite"
 					>
 					</div>
 					<!-- Photo with HUD overlay -->
 					<div
 						class="absolute w-56 h-72 top-4 right-4 rounded-2xl overflow-hidden border-2 border-cyan-400/50 shadow-2xl shadow-cyan-500/20"
+						style="animation: float 4s ease-in-out infinite; animation-delay: 0.5s"
 					>
 						<img
 							src="/rdev-hero.webp"
@@ -170,6 +172,10 @@ if (
 							>
 							</div>
 							<!-- Scan line -->
+							<div
+								class="photo-scan absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"
+							>
+							</div>
 							<!-- Status bar -->
 							<div
 								class="absolute bottom-0 left-0 right-0 px-2.5 py-1 bg-black/50 backdrop-blur-sm font-mono text-[8px] flex justify-between items-center"
@@ -186,6 +192,7 @@ if (
 					<!-- Azure card (only lg+ where column is wide enough) -->
 					<div
 						class="hidden lg:block absolute top-4 left-0 w-[200px] bg-[#0d1117]/90 backdrop-blur-md rounded-xl overflow-hidden shadow-2xl shadow-blue-500/15"
+						style="animation: float 4s ease-in-out infinite; animation-delay: 0.2s; border: 1px solid rgba(59,130,246,0.3);"
 					>
 						<div
 							class="flex items-center gap-2 px-3 py-2 bg-[#161b22] border-b border-white/5"
@@ -249,6 +256,7 @@ if (
 					<!-- Terminal card -->
 					<div
 						class="absolute bottom-0 left-0 w-[240px] bg-[#0d1117]/90 backdrop-blur-md rounded-xl overflow-hidden shadow-2xl shadow-cyan-500/15"
+						style="animation: float 4s ease-in-out infinite; animation-delay: 1s; border: 1px solid rgba(14,165,233,0.25);"
 					>
 						<div
 							class="flex items-center gap-2 px-3 py-2 bg-[#161b22] border-b border-white/5"
@@ -319,7 +327,7 @@ if (
 		<div class="w-full py-6 mb-12 border-y border-white/5">
 			<div class="marquee-outer">
 				<div
-					class="marquee-inner items-center gap-10 text-[12px] font-mono text-white/25 select-none"
+					class="marquee-inner items-center gap-10 text-[12px] font-mono text-white/60 select-none"
 				>
 					<span class="flex items-center gap-10 shrink-0"
 						><span class="text-cyan-400/30">◈</span><span
