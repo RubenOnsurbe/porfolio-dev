@@ -27,7 +27,7 @@ import Layout from "../../../layouts/Layout.astro";
 			<li><strong class="text-white">Technical SEO:</strong> sitemap generated at build time, robots.txt pointing to the canonical host <code>www.rohdev.es</code>, and a canonical tag per page.</li>
 			<li><strong class="text-white">Structured data:</strong> Person JSON-LD with the full name, name variants and linked profiles.</li>
 			<li><strong class="text-white">Images:</strong> the profile photo went from 251 KB to 14 KB in WebP, with preload and high priority for the hero image.</li>
-			<li><strong class="text-white">Caching:</strong> headers in <code>vercel.json</code>: one year for hashed assets, one week for images and PDFs.</li>
+			<li><strong class="text-white">Header logo:</strong> served at 112 px instead of the full 432 px photo that was displayed at 56 px.</li>			<li><strong class="text-white">Caching:</strong> headers in <code>vercel.json</code>: one year for hashed assets, one week for images and PDFs.</li>
 			<li><strong class="text-white">Animations:</strong> those that moved <code>top</code> now use <code>transform</code>, and a button glow uses <code>opacity</code> instead of animating <code>box-shadow</code>.</li>
 			<li><strong class="text-white">Accessibility:</strong> accessible names on icon-only buttons, lists with only <code>li</code> children, and no overlapping text animations.</li>
 		</ul>
@@ -43,10 +43,10 @@ import Layout from "../../../layouts/Layout.astro";
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-white/10">
-					<tr><td class="p-3">Performance (mobile)</td><td class="p-3">77</td><td class="p-3">87</td></tr>
+					<tr><td class="p-3">Performance (mobile)</td><td class="p-3">77</td><td class="p-3">85</td></tr>
 					<tr><td class="p-3">Accessibility</td><td class="p-3">90</td><td class="p-3">100</td></tr>
 					<tr><td class="p-3">SEO</td><td class="p-3">100</td><td class="p-3">100</td></tr>
-					<tr><td class="p-3">Cumulative Layout Shift (CLS)</td><td class="p-3">0.19</td><td class="p-3">0.03</td></tr>
+					<tr><td class="p-3">Cumulative Layout Shift (CLS)</td><td class="p-3">0.19</td><td class="p-3">0</td></tr>
 					<tr><td class="p-3">Total download weight</td><td class="p-3">346 KiB</td><td class="p-3">116 KiB</td></tr>
 				</tbody>
 			</table>

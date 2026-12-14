@@ -61,125 +61,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-cyan-500 focus:text-black focus:px-4 focus:py-2 focus:rounded"
 			>{lang === "en" ? "Skip to content" : "Saltar al contenido"}</a
 		>
-		<!-- Cursor sci-fi scanner -->
-		<div id="crosshair" class="crosshair" aria-hidden="true">
-			<svg
-				class="ch-svg"
-				viewBox="-28 -28 56 56"
-				width="56"
-				height="56"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<!-- Outer rotating ring -->
-				<circle
-					class="ch-outer-ring"
-					cx="0"
-					cy="0"
-					r="20"
-					fill="none"
-					stroke="rgba(14,165,233,0.3)"
-					stroke-width="0.7"
-					stroke-dasharray="6 3"></circle>
-				<!-- Inner ring -->
-				<circle
-					class="ch-inner-ring"
-					cx="0"
-					cy="0"
-					r="12"
-					fill="none"
-					stroke="rgba(14,165,233,0.18)"
-					stroke-width="0.5"
-					stroke-dasharray="2 5"></circle>
-				<!-- Corner brackets -->
-				<path
-					class="ch-brackets"
-					d="M-20,-14 L-20,-20 L-14,-20"
-					fill="none"
-					stroke="rgba(14,165,233,0.8)"
-					stroke-width="1"
-					stroke-linecap="round"></path>
-				<path
-					class="ch-brackets"
-					d="M14,-20 L20,-20 L20,-14"
-					fill="none"
-					stroke="rgba(14,165,233,0.8)"
-					stroke-width="1"
-					stroke-linecap="round"></path>
-				<path
-					class="ch-brackets"
-					d="M20,14 L20,20 L14,20"
-					fill="none"
-					stroke="rgba(14,165,233,0.8)"
-					stroke-width="1"
-					stroke-linecap="round"></path>
-				<path
-					class="ch-brackets"
-					d="M-14,20 L-20,20 L-20,14"
-					fill="none"
-					stroke="rgba(14,165,233,0.8)"
-					stroke-width="1"
-					stroke-linecap="round"></path>
-				<!-- Crosshair lines with gap -->
-				<line
-					x1="-20"
-					y1="0"
-					x2="-5"
-					y2="0"
-					stroke="rgba(14,165,233,0.5)"
-					stroke-width="0.7"></line>
-				<line
-					x1="5"
-					y1="0"
-					x2="20"
-					y2="0"
-					stroke="rgba(14,165,233,0.5)"
-					stroke-width="0.7"></line>
-				<line
-					x1="0"
-					y1="-20"
-					x2="0"
-					y2="-5"
-					stroke="rgba(14,165,233,0.5)"
-					stroke-width="0.7"></line>
-				<line
-					x1="0"
-					y1="5"
-					x2="0"
-					y2="20"
-					stroke="rgba(14,165,233,0.5)"
-					stroke-width="0.7"></line>
-				<!-- Center dot pulsing -->
-				<circle
-					class="ch-dot-pulse"
-					cx="0"
-					cy="0"
-					r="3"
-					fill="none"
-					stroke="rgba(14,165,233,0.25)"
-					stroke-width="0.7"></circle>
-				<circle cx="0" cy="0" r="1.2" fill="#0ea5e9"></circle>
-				<!-- Scan line -->
-				<line
-					class="ch-scan"
-					x1="-20"
-					y1="-20"
-					x2="20"
-					y2="-20"
-					stroke="rgba(14,165,233,0.4)"
-					stroke-width="0.5"></line>
-			</svg>
-			<div class="ch-coords">
-				<span id="ch-x">X:0000</span>
-				<span id="ch-y">Y:0000</span>
-			</div>
-			<div class="ch-label" id="ch-label">SCAN</div>
-		</div>
 
 		<!-- Scroll progress bar -->
 		<div
 			id="scroll-progress"
 			class="fixed top-0 left-0 h-[2px] z-50 bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-400"
-			style="width:0%;transition:width 0.1s linear"
+			style="width:100%;transform:scaleX(0);transform-origin:0 50%"
 		>
 		</div>
 
@@ -191,8 +78,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		>
 		</div>
 
-		<!-- Scan line -->
-		<div class="scan-line"></div>
 
 		<!-- Canvas particle network -->
 		<canvas id="bg-canvas" class="fixed inset-0 -z-10"></canvas>
@@ -444,124 +329,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				}
 			}
 
-			/* ---- Custom cursor sci-fi scanner ---- */
-			* {
-				cursor: none !important;
-			}
-			.crosshair {
-				position: fixed;
-				top: 0;
-				left: 0;
-				pointer-events: none;
-				z-index: 99999;
-				transform: translate(-50%, -50%);
-				opacity: 0;
-				transition: opacity 0.3s;
-			}
-			.crosshair.visible {
-				opacity: 1;
-			}
-			.ch-svg {
-				display: block;
-			}
-			.ch-outer-ring {
-				animation: ch-spin 6s linear infinite;
-				transform-origin: center;
-			}
-			.ch-inner-ring {
-				animation: ch-spin-rev 4s linear infinite;
-				transform-origin: center;
-			}
-			.ch-dot-pulse {
-				animation: ch-pulse 1.8s ease-in-out infinite;
-				transform-origin: center;
-			}
-			.ch-scan {
-				animation: ch-scan-move 2s ease-in-out infinite;
-				transform-origin: center;
-			}
-			.crosshair.hovering .ch-brackets {
-				stroke: #a78bfa;
-			}
-			.crosshair.hovering .ch-outer-ring {
-				stroke: rgba(167, 139, 250, 0.6);
-			}
-			.crosshair.hovering .ch-inner-ring {
-				stroke: rgba(167, 139, 250, 0.4);
-			}
-			.crosshair.clicking .ch-svg {
-				filter: brightness(2);
-			}
-			.crosshair.clicking .ch-outer-ring {
-				animation-duration: 0.4s;
-			}
-			.ch-coords {
-				position: absolute;
-				top: 36px;
-				left: 36px;
-				display: flex;
-				flex-direction: column;
-				gap: 1px;
-				font-family: monospace;
-				font-size: 7px;
-				color: rgba(14, 165, 233, 0.55);
-				white-space: nowrap;
-				letter-spacing: 0.05em;
-				line-height: 1.4;
-			}
-			.crosshair.hovering .ch-coords {
-				color: rgba(167, 139, 250, 0.8);
-			}
-			.ch-label {
-				position: absolute;
-				bottom: 36px;
-				right: 36px;
-				font-family: monospace;
-				font-size: 6px;
-				color: rgba(14, 165, 233, 0.4);
-				letter-spacing: 0.15em;
-				animation: ch-blink 2s step-end infinite;
-			}
-			@keyframes ch-spin {
-				to {
-					transform: rotate(360deg);
-				}
-			}
-			@keyframes ch-spin-rev {
-				to {
-					transform: rotate(-360deg);
-				}
-			}
-			@keyframes ch-pulse {
-				0%,
-				100% {
-					r: 4;
-					opacity: 0.3;
-				}
-				50% {
-					r: 7;
-					opacity: 0.05;
-				}
-			}
-			@keyframes ch-scan-move {
-				0% {
-					transform: translateY(-30px);
-					opacity: 0.6;
-				}
-				100% {
-					transform: translateY(30px);
-					opacity: 0;
-				}
-			}
-			@keyframes ch-blink {
-				0%,
-				100% {
-					opacity: 0.5;
-				}
-				50% {
-					opacity: 0;
-				}
-			}
 			::-webkit-scrollbar {
 				width: 5px;
 			}
@@ -684,90 +451,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</style>
 
 		<script>
-			// ===== Custom sci-fi scanner cursor =====
-			(function () {
-				const ch = document.getElementById(
-					"crosshair",
-				) as HTMLElement | null;
-				const elX = document.getElementById(
-					"ch-x",
-				) as HTMLElement | null;
-				const elY = document.getElementById(
-					"ch-y",
-				) as HTMLElement | null;
-				const elLabel = document.getElementById(
-					"ch-label",
-				) as HTMLElement | null;
-				if (!ch || matchMedia("(pointer: coarse)").matches) return;
-				let cx = -999,
-					cy = -999,
-					tx = -999,
-					ty = -999;
-				const labels = ["SCAN", "LOCK", "TRACK", "READ", "PING"];
-				let labelIdx = 0;
-				setInterval(() => {
-					if (elLabel)
-						elLabel.textContent =
-							labels[labelIdx++ % labels.length];
-				}, 2000);
-				document.addEventListener(
-					"mousemove",
-					(e: MouseEvent) => {
-						tx = e.clientX;
-						ty = e.clientY;
-						ch.classList.add("visible");
-						if (elX)
-							elX.textContent =
-								"X:" + String(e.clientX).padStart(4, "0");
-						if (elY)
-							elY.textContent =
-								"Y:" + String(e.clientY).padStart(4, "0");
-					},
-					{ passive: true },
-				);
-				document.addEventListener("mouseleave", () =>
-					ch.classList.remove("visible"),
-				);
-				document.addEventListener("mouseenter", () =>
-					ch.classList.add("visible"),
-				);
-				document.addEventListener("mousedown", () =>
-					ch.classList.add("clicking"),
-				);
-				document.addEventListener("mouseup", () =>
-					ch.classList.remove("clicking"),
-				);
-				const hoverSels =
-					'a, button, [role="button"], input, textarea, select, label, .magnetic';
-				document.addEventListener("mouseover", (e) => {
-					if ((e.target as Element).closest(hoverSels)) {
-						ch.classList.add("hovering");
-						if (elLabel) elLabel.textContent = "SELECT";
-					}
-				});
-				document.addEventListener("mouseout", (e) => {
-					if ((e.target as Element).closest(hoverSels))
-						ch.classList.remove("hovering");
-				});
-				const lerp = (a: number, b: number, t: number) =>
-					a + (b - a) * t;
-				const loop = () => {
-					cx = lerp(cx, tx, 0.14);
-					cy = lerp(cy, ty, 0.14);
-					ch.style.left = cx + "px";
-					ch.style.top = cy + "px";
-					requestAnimationFrame(loop);
-				};
-				loop();
-			})();
-
 			// ===== Particle network =====
 			let mx = -9999,
 				my = -9999;
 			const canvas = document.getElementById(
 				"bg-canvas",
 			) as HTMLCanvasElement | null;
-			if (canvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			if (canvas && !matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 768px)").matches) {
 				const ctx = canvas.getContext("2d")!;
 				const resize = () => {
 					canvas.width = window.innerWidth;
@@ -786,7 +476,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					op: number;
 					c: string;
 				};
-				const pts: P[] = Array.from({ length: matchMedia("(pointer: coarse), (max-width: 768px)").matches ? 40 : 90 }, () => ({
+				const pts: P[] = Array.from({ length: 60 }, () => ({
 					x: Math.random() * canvas.width,
 					y: Math.random() * canvas.height,
 					vx: (Math.random() - 0.5) * 0.45,
@@ -846,9 +536,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 					my = e.clientY;
 					const g = document.getElementById("cursor-glow");
 					if (g) {
-						g.style.left = e.clientX + "px";
-						g.style.top = e.clientY + "px";
-						g.style.opacity = "1";
+						g.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+												g.style.opacity = "1";
 					}
 				},
 				{ passive: true },
@@ -869,7 +558,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 								(document.documentElement.scrollHeight -
 									window.innerHeight)) *
 							100;
-						bar.style.width = p + "%";
+						bar.style.transform = `scaleX(${p / 100})`;
 					}
 				},
 				{ passive: true },
@@ -960,36 +649,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				});
 			});
 
-			// ===== Text scramble on load =====
-			const SC =
-				"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&!<>/\\|";
-			function scramble(el: HTMLElement, delay = 0) {
-				const orig = el.textContent || "";
-				const frames = 65;
-				let f = 0;
-				setTimeout(() => {
-					const tick = () => {
-						const p = f / frames;
-						el.textContent = [...orig]
-							.map((c, i) => {
-								if (c === " " || c === "\n") return c;
-								return i / orig.length < p
-									? c
-									: SC[Math.floor(Math.random() * SC.length)];
-							})
-							.join("");
-						if (++f <= frames) requestAnimationFrame(tick);
-						else el.textContent = orig;
-					};
-					requestAnimationFrame(tick);
-				}, delay);
-			}
-			document
-				.querySelectorAll("[data-scramble]")
-				.forEach((el, i) => {
-					if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-						scramble(el as HTMLElement, i * 180);
-				});
 
 			// ===== Hero typewriter =====
 			const heroTyped = document.getElementById(

@@ -29,7 +29,7 @@ import Layout from "../../layouts/Layout.astro";
 			<li><strong class="text-white">SEO técnico:</strong> sitemap generado en el build, robots.txt con el host canónico <code>www.rohdev.es</code> y etiqueta canónica por página.</li>
 			<li><strong class="text-white">Datos estructurados:</strong> JSON-LD de persona con nombre completo, variantes del nombre y perfiles enlazados.</li>
 			<li><strong class="text-white">Imágenes:</strong> la foto de perfil pasó de 251 KB a 14 KB en WebP, con precarga y prioridad alta para la imagen del hero.</li>
-			<li><strong class="text-white">Caché:</strong> cabeceras en <code>vercel.json</code> para los estáticos, con un año para los assets con hash y una semana para imágenes y PDF.</li>
+			<li><strong class="text-white">Logo de cabecera:</strong> servido en 112 px en lugar de la foto completa de 432 px, que se mostraba a 56 px.</li>			<li><strong class="text-white">Caché:</strong> cabeceras en <code>vercel.json</code> para los estáticos, con un año para los assets con hash y una semana para imágenes y PDF.</li>
 			<li><strong class="text-white">Animaciones:</strong> las que movían <code>top</code> pasaron a <code>transform</code>, y el brillo de un botón usa <code>opacity</code> en lugar de animar <code>box-shadow</code>.</li>
 			<li><strong class="text-white">Accesibilidad:</strong> nombres accesibles en los botones con solo icono, listas con solo elementos <code>li</code> y un texto animado que no se pisaba con otro.</li>
 		</ul>
@@ -45,10 +45,10 @@ import Layout from "../../layouts/Layout.astro";
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-white/10">
-					<tr><td class="p-3">Rendimiento (móvil)</td><td class="p-3">77</td><td class="p-3">87</td></tr>
+					<tr><td class="p-3">Rendimiento (móvil)</td><td class="p-3">77</td><td class="p-3">85</td></tr>
 					<tr><td class="p-3">Accesibilidad</td><td class="p-3">90</td><td class="p-3">100</td></tr>
 					<tr><td class="p-3">SEO</td><td class="p-3">100</td><td class="p-3">100</td></tr>
-					<tr><td class="p-3">Layout Shift acumulado (CLS)</td><td class="p-3">0,19</td><td class="p-3">0,03</td></tr>
+					<tr><td class="p-3">Layout Shift acumulado (CLS)</td><td class="p-3">0,19</td><td class="p-3">0</td></tr>
 					<tr><td class="p-3">Peso total de descarga</td><td class="p-3">346 KiB</td><td class="p-3">116 KiB</td></tr>
 				</tbody>
 			</table>
