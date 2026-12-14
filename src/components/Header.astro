@@ -12,7 +12,9 @@
         >
             <img
                 class="rounded-lg h-14 w-14 border-2 border-cyan-500/50 hover:border-cyan-400 hover:scale-110 transition-all duration-300 cursor-pointer shadow-lg shadow-cyan-500/20 object-cover"
-                src="rdev.jpg"
+                src="/rdev-hero.webp"
+                width="56"
+                height="56"
                 alt="Ruben Foto"
             />
         </a>
@@ -40,54 +42,125 @@
             class="hidden md:flex flex-col md:flex-row gap-1 md:gap-1"
         >
             <a
-                href="#top"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                href="#sobre-mi"
+                data-section="sobre-mi"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Inicio</a
             >
             <a
                 href="#sobre-mi"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="sobre-mi"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Sobre</a
             >
             <a
                 href="#experiencia"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="experiencia"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Experiencia</a
             >
             <a
                 href="#educacion"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="educacion"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Educación</a
             >
             <a
                 href="#proyectos"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="proyectos"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Proyectos</a
             >
             <a
                 href="#habilidades-tecnicas"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="habilidades-tecnicas"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Habilidades</a
             >
             <a
                 id="header-contact-link"
                 href="#contacto"
-                class="px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition"
+                data-section="contacto"
+                class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >Contacto</a
             >
         </nav>
     </div>
 </header>
 
+<style>
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        transform: translateX(-50%) scaleX(0);
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, #22d3ee, #818cf8);
+        border-radius: 9999px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+        opacity: 0;
+        box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    }
+    .nav-link.nav-active {
+        color: #22d3ee;
+    }
+    .nav-link.nav-active::after {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 1;
+    }
+</style>
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        // Mobile menu toggle
         const menuButton = document.getElementById("menu-button");
         const menu = document.getElementById("menu");
-
         if (menuButton && menu) {
             menuButton.addEventListener("click", function () {
                 menu.classList.toggle("hidden");
             });
         }
+
+        // Active nav highlight via Intersection Observer
+        const sections = document.querySelectorAll(
+            "section[id], div[id='sobre-mi'], div[id='experiencia'], div[id='educacion'], div[id='proyectos'], div[id='habilidades-tecnicas']",
+        );
+        const navLinks = document.querySelectorAll<HTMLAnchorElement>(
+            ".nav-link[data-section]",
+        );
+
+        const setActive = (id: string) => {
+            navLinks.forEach((link) => {
+                const section = link.dataset.section;
+                if (section === id) {
+                    link.classList.add("nav-active");
+                } else {
+                    link.classList.remove("nav-active");
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActive(entry.target.id);
+                    }
+                });
+            },
+            {
+                rootMargin: "-30% 0px -60% 0px",
+                threshold: 0,
+            },
+        );
+
+        // Observe all sections that have matching nav links
+        document
+            .querySelectorAll(
+                "#sobre-mi, #experiencia, #educacion, #proyectos, #habilidades-tecnicas",
+            )
+            .forEach((el) => observer.observe(el));
     });
 </script>

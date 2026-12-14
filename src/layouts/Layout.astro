@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -20,10 +21,28 @@ const { title, description } = Astro.props;
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image" href="/rdev.jpg" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="author" content="Ruben Onsurbe Heredia" />
+		<meta name="robots" content="index, follow" />
 		<title>{title}</title>
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<!-- Favicon -->
+		<link rel="icon" type="image/jpeg" href="/rdev.jpg" />
+		<!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="https://rohdev.es/r-dev.webp" />
+		<meta property="og:locale" content="es_ES" />
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content="https://rohdev.es/r-dev.webp" />
 		<ViewTransitions />
+		<slot name="head" />
 	</head>
 	<body class="bg-[#050810] text-white min-h-screen">
 		<!-- Cursor sci-fi scanner -->

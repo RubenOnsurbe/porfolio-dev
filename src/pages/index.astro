@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from "../layouts/Layout.astro";
 import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
@@ -20,9 +20,25 @@ if (
 ---
 
 <Layout
-	title="Porfolio de Ruben - Desarrollador y programador Web"
-	description="Conoce a Ruben Onsurbe, Desarrollador Web que busca trabajo en Madrid, Espa�a. Conoce sus proyectos y habilidades."
+	title="Portfolio de Ruben - Desarrollador y programador Web"
+	description="Conoce a Ruben Onsurbe, desarrollador web en Elche, España. Descubre sus proyectos, experiencia y habilidades técnicas."
 >
+	<Fragment slot="head">
+		<link rel="preload" as="image" href="/rdev-hero.webp" fetchpriority="high" type="image/webp" />
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "Person",
+			name: "Ruben Onsurbe Heredia",
+			url: "https://rohdev.es/",
+			image: "https://rohdev.es/r-dev.webp",
+			jobTitle: "Desarrollador Web",
+			address: { "@type": "PostalAddress", addressLocality: "Elche", addressCountry: "ES" },
+			sameAs: [
+				"https://github.com/RubenOnsurbe",
+				"https://www.linkedin.com/in/ruben-onsurbe-heredia-a7895a253/",
+			],
+		})} />
+	</Fragment>
 	<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
 		<!-- Hero Section -->
 		<SectionContainer id="sobre-mi" class="mb-20">
@@ -90,6 +106,30 @@ if (
 							Email
 						</a>
 					</div>
+
+					<!-- Stats animados -->
+					<div class="flex flex-wrap gap-6 mt-8 pt-6 border-t border-white/10">
+						<div class="text-center">
+							<div class="text-2xl font-bold text-cyan-400">
+								<span data-count="2">0+</span>
+							</div>
+							<div class="text-xs text-white/40 uppercase tracking-widest mt-1">Años exp.</div>
+						</div>
+						<div class="w-px bg-white/10 self-stretch"></div>
+						<div class="text-center">
+							<div class="text-2xl font-bold text-violet-400">
+								<span data-count="5">0+</span>
+							</div>
+							<div class="text-xs text-white/40 uppercase tracking-widest mt-1">Proyectos</div>
+						</div>
+						<div class="w-px bg-white/10 self-stretch"></div>
+						<div class="text-center">
+							<div class="text-2xl font-bold text-pink-400">
+								<span data-count="3">0+</span>
+							</div>
+							<div class="text-xs text-white/40 uppercase tracking-widest mt-1">Empresas</div>
+						</div>
+					</div>
 				</div>
 				<div
 					class="relative hidden md:flex items-center justify-center"
@@ -107,10 +147,20 @@ if (
 						style="animation: float 4s ease-in-out infinite; animation-delay: 0.5s"
 					>
 						<img
-							src="rdev.jpg"
+							src="/rdev-hero.webp"
 							alt="Ruben"
+							width="432"
+							height="576"
+							fetchpriority="high"
+							decoding="async"
 							class="w-full h-full object-cover"
 						/>
+						<!-- Background blend gradient: fades white bg into dark -->
+						<div
+							class="absolute inset-0 pointer-events-none"
+							style="background: linear-gradient(to bottom, rgba(2,8,23,0.6) 0%, rgba(2,8,23,0) 28%, rgba(2,8,23,0) 52%, rgba(2,8,23,0.85) 100%), linear-gradient(to right, rgba(2,8,23,0.5) 0%, rgba(2,8,23,0) 22%, rgba(2,8,23,0) 78%, rgba(2,8,23,0.5) 100%);"
+						>
+						</div>
 						<!-- HUD overlay -->
 						<div class="absolute inset-0 pointer-events-none">
 							<!-- Corner brackets -->
