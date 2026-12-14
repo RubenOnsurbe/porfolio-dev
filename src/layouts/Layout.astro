@@ -2,7 +2,6 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Chatbot from "../components/Chatbot.astro";
-import { ViewTransitions } from "astro:transitions";
 
 import "@fontsource-variable/onest";
 import "@fontsource/jetbrains-mono/400.css";
@@ -47,7 +46,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content="https://www.rohdev.es/brand/og-image.png" />
-		<ViewTransitions />
 		{alternates && (
 			<>
 				<link rel="alternate" hreflang="es" href={new URL("/", Astro.site)} />
