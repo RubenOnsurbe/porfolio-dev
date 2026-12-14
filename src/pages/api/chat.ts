@@ -14,7 +14,7 @@ Responde siempre en español a no ser que el usuario escriba en otro idioma.
 - Ubicación: Elche, España (antes vivía en Madrid)
 - Edad: 22 años (nacido el 14 de abril de 2004)
 - Email: ruben.onsurbe@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ruben-onsurbe-heredia-a7895a253/
+- LinkedIn: https://www.linkedin.com/in/rohdev/
 - GitHub: https://github.com/RubenOnsurbe
 - Estado: Disponible para trabajar / Open to work
 - Descripción: Técnico de Sistemas y Desarrollador Web apasionado por crear soluciones digitales innovadoras.
