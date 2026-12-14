@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Caso: cómo optimicé este portfolio (SEO y rendimiento) | Ruben Onsurbe Heredia"
+	description="Caso práctico: metadatos, sitemap, imágenes y rendimiento de un portfolio en Astro desplegado en Vercel, con las cifras medidas en Lighthouse."
+>
+	<main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-white/85 leading-relaxed">
+		<a href="/#casos" class="text-cyan-400 hover:text-cyan-300 text-sm">← Volver al portfolio</a>
+
+		<h1 class="text-3xl md:text-4xl font-bold text-white mt-6 mb-4">
+			Cómo llevé este portfolio a SEO 100 y de 346 KiB a 116 KiB
+		</h1>
+		<p class="text-white/60 mb-10">
+			Caso práctico de Ruben Onsurbe Heredia · Astro 4, Tailwind y Vercel
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">El punto de partida</h2>
+		<p class="mb-4">
+			El portfolio funcionaba, pero le faltaban piezas básicas para que Google lo entendiera: no tenía
+			sitemap, robots.txt, etiqueta canónica ni datos estructurados. Además, Lighthouse en móvil marcaba
+			problemas de imágenes pesadas, de accesibilidad y de animaciones que recalculaban el layout en cada
+			frame.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Qué hice</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">SEO técnico:</strong> sitemap generado en el build, robots.txt con el host canónico <code>www.rohdev.es</code> y etiqueta canónica por página.</li>
+			<li><strong class="text-white">Datos estructurados:</strong> JSON-LD de persona con nombre completo, variantes del nombre y perfiles enlazados.</li>
+			<li><strong class="text-white">Imágenes:</strong> la foto de perfil pasó de 251 KB a 14 KB en WebP, con precarga y prioridad alta para la imagen del hero.</li>
+			<li><strong class="text-white">Caché:</strong> cabeceras en <code>vercel.json</code> para los estáticos, con un año para los assets con hash y una semana para imágenes y PDF.</li>
+			<li><strong class="text-white">Animaciones:</strong> las que movían <code>top</code> pasaron a <code>transform</code>, y el brillo de un botón usa <code>opacity</code> en lugar de animar <code>box-shadow</code>.</li>
+			<li><strong class="text-white">Accesibilidad:</strong> nombres accesibles en los botones con solo icono, listas con solo elementos <code>li</code> y un texto animado que no se pisaba con otro.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Resultados medidos</h2>
+		<div class="overflow-x-auto rounded-xl border border-white/10 mb-4">
+			<table class="w-full text-left text-sm">
+				<thead class="bg-white/5 text-white/70">
+					<tr>
+						<th class="p-3">Métrica</th>
+						<th class="p-3">Antes</th>
+						<th class="p-3">Después</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-white/10">
+					<tr><td class="p-3">Rendimiento (móvil)</td><td class="p-3">77</td><td class="p-3">87</td></tr>
+					<tr><td class="p-3">Accesibilidad</td><td class="p-3">90</td><td class="p-3">100</td></tr>
+					<tr><td class="p-3">SEO</td><td class="p-3">100</td><td class="p-3">100</td></tr>
+					<tr><td class="p-3">Layout Shift acumulado (CLS)</td><td class="p-3">0,19</td><td class="p-3">0,03</td></tr>
+					<tr><td class="p-3">Peso total de descarga</td><td class="p-3">346 KiB</td><td class="p-3">116 KiB</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="text-white/50 text-sm mb-4">
+			Medido con Lighthouse en modo móvil. Las cifras de «después» son de la última medición publicada.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Qué aprendí</h2>
+		<p class="mb-4">
+			La mayor parte de la mejora no vino de optimizar código de negocio, sino de detalles de entrega: tamaño
+			de imágenes, caché y animaciones. Un informe de Lighthouse señala el problema, pero hay que leer los
+			detalles de cada auditoría para saber qué elemento lo causa.
+		</p>
+	</main>
+</Layout>

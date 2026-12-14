@@ -1,0 +1,73 @@
+---
+const CASES = [
+	{
+		title: "Este portfolio: de 346 KiB a 116 KiB y SEO 100",
+		context:
+			"Portfolio en Astro desplegado en Vercel. Objetivo: que Google lo indexe y que la web cargue rápido también en móvil.",
+		decisions: [
+			"Metadatos por página: canonical, Open Graph y JSON-LD de persona.",
+			"Sitemap automático y robots.txt con el host canónico.",
+			"Foto de perfil optimizada (251 KB a 14 KB) y caché de estáticos en Vercel.",
+			"Animaciones que no recalculan el layout en cada frame.",
+		],
+		result:
+			"Lighthouse móvil: SEO 100, mejores prácticas 100, accesibilidad 100 y rendimiento de 77 a 87. CLS de 0,19 a 0,03.",
+		href: "/casos/portfolio-astro",
+	},
+	{
+		title: "R.AI: asistente conversacional integrado en la web",
+		context:
+			"Asistente que responde preguntas sobre experiencia, proyectos y formación, y recoge datos de contacto sin salir del chat.",
+		decisions: [
+			"Endpoint propio en Astro que consulta la API de DeepSeek con el perfil como contexto.",
+			"Formulario de contacto conversacional que envía el mensaje por correo.",
+			"Interfaz tipo chat con el mismo estilo HUD que el resto de la web.",
+		],
+		result:
+			"Un visitante puede conocer el perfil y dejar un mensaje de contacto sin rellenar un formulario tradicional.",
+		href: null,
+	},
+	{
+		title: "HTDOCSManager: del proyecto a XAMPP en un clic",
+		context:
+			"Aplicación en Python para gestionar proyectos de desarrollo y llevarlos a la carpeta de XAMPP sin copiarlos a mano.",
+		decisions: [
+			"Abre cada proyecto directamente en VS Code.",
+			"Automatiza el despliegue en la carpeta de XAMPP.",
+		],
+		result:
+			"Menos pasos repetidos al probar proyectos locales. Descarga la última versión desde las releases de GitHub.",
+		href: null,
+	},
+];
+---
+
+<div class="grid grid-cols-1 gap-8">
+	{
+		CASES.map((c) => (
+			<article class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] p-6 md:p-8">
+				<h3 class="text-2xl font-bold text-white mb-3">{c.title}</h3>
+				<p class="text-white/70 mb-5">{c.context}</p>
+				<ul class="list-disc pl-5 space-y-2 text-white/80 mb-5">
+					{c.decisions.map((d) => (
+						<li>{d}</li>
+					))}
+				</ul>
+				<p class="text-cyan-300 font-medium">
+					<span class="font-mono text-xs uppercase tracking-widest text-white/50 block mb-1">
+						Resultado
+					</span>
+					{c.result}
+				</p>
+				{c.href && (
+					<a
+						href={c.href}
+						class="inline-block mt-5 text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+					>
+						Leer el caso completo →
+					</a>
+				)}
+			</article>
+		))
+	}
+</div>

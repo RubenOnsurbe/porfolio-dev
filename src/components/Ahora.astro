@@ -1,0 +1,58 @@
+---
+// Se carga al generar la web (build). Si GitHub no responde, la sección no se muestra.
+let repos: { name: string; url: string; description: string | null; pushed: string }[] = [];
+try {
+	const res = await fetch(
+		"https://api.github.com/users/RubenOnsurbe/repos?sort=pushed&per_page=4",
+		{ headers: { Accept: "application/vnd.github+json" } },
+	);
+	if (res.ok) {
+		const data = (await res.json()) as any[];
+		repos = data
+			.filter((r) => !r.fork)
+			.slice(0, 3)
+			.map((r) => ({
+				name: r.name,
+				url: r.html_url,
+				description: r.description ?? null,
+				pushed: new Date(r.pushed_at).toLocaleDateString("es-ES", {
+					day: "2-digit",
+					month: "short",
+					year: "numeric",
+				}),
+			}));
+	}
+} catch {
+	repos = [];
+}
+---
+
+{
+	repos.length > 0 && (
+		<div class="rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.04] p-6 md:p-8">
+			<p class="font-mono text-xs uppercase tracking-widest text-cyan-300 mb-4">
+				Ahora · última actividad en GitHub
+			</p>
+			<ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+				{repos.map((r) => (
+					<li>
+						<a
+							href={r.url}
+							target="_blank"
+							rel="noopener"
+							class="block h-full rounded-xl border border-white/10 bg-black/20 p-4 hover:border-cyan-400/50 transition"
+						>
+							<span class="font-semibold text-white break-all">{r.name}</span>
+							<span class="block text-sm text-white/65 mt-1 line-clamp-2">
+								{r.description ?? "Sin descripción"}
+							</span>
+							<span class="block font-mono text-xs text-white/40 mt-3">
+								Actualizado {r.pushed}
+							</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}
