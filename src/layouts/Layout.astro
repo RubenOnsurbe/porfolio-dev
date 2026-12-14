@@ -892,7 +892,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				.forEach((el) => ro.observe(el));
 
 			// ===== 3D tilt cards =====
-			document.querySelectorAll(".tilt-card").forEach((card) => {
+			const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+			if (fine) document.querySelectorAll(".tilt-card").forEach((card) => {
 				const el = card as HTMLElement;
 				el.addEventListener("mouseenter", () => {
 					el.style.transition = "transform 0.1s ease";
@@ -932,7 +933,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			});
 
 			// ===== Card spotlight =====
-			document.querySelectorAll(".spotlight-card").forEach((card) => {
+			if (fine) document.querySelectorAll(".spotlight-card").forEach((card) => {
 				const el = card as HTMLElement;
 				el.addEventListener("mousemove", (e: MouseEvent) => {
 					const r = el.getBoundingClientRect();
@@ -946,7 +947,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			});
 
 			// ===== Magnetic elements =====
-			document.querySelectorAll(".magnetic").forEach((btn) => {
+			if (fine) document.querySelectorAll(".magnetic").forEach((btn) => {
 				const el = btn as HTMLElement;
 				el.addEventListener("mousemove", (e: MouseEvent) => {
 					const r = el.getBoundingClientRect();
@@ -985,7 +986,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			}
 			document
 				.querySelectorAll("[data-scramble]")
-				.forEach((el, i) => scramble(el as HTMLElement, i * 180));
+				.forEach((el, i) => {
+					if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+						scramble(el as HTMLElement, i * 180);
+				});
 
 			// ===== Hero typewriter =====
 			const heroTyped = document.getElementById(
