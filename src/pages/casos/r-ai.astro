@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Caso: R.AI, asistente conversacional del portfolio | Ruben Onsurbe Heredia"
+	description="Caso práctico: asistente conversacional integrado en un portfolio en Astro, con respuestas basadas en el perfil y un formulario de contacto dentro del chat."
+>
+	<main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-white/85 leading-relaxed">
+		<a href="/#casos" class="text-cyan-400 hover:text-cyan-300 text-sm">← Volver al portfolio</a>
+
+		<h1 class="text-3xl md:text-4xl font-bold text-white mt-6 mb-4">
+			R.AI: un asistente que responde sobre mi perfil y recoge contactos
+		</h1>
+		<p class="text-white/60 mb-10">Caso práctico de Ruben Onsurbe Heredia · Astro, API de DeepSeek y Nodemailer</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">El problema</h2>
+		<p class="mb-4">
+			Un visitante del portfolio tiene preguntas concretas: qué tecnologías uso, qué proyectos he hecho, dónde
+			he trabajado. Leer toda la web para encontrarlo lleva tiempo, y muchas veces el contacto se queda sin hacer.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Lo que hace</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Responde preguntas</strong> sobre experiencia, proyectos, formación y habilidades.</li>
+			<li><strong class="text-white">Recoge un contacto</strong> dentro del propio chat: el visitante elige correo o teléfono, escribe su mensaje y se envía por correo.</li>
+			<li><strong class="text-white">Sugiere preguntas</strong> al abrirse, para que el visitante sepa por dónde empezar.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Cómo está construido</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Endpoint propio en Astro</strong> (<code>/api/chat</code>) que llama a la API de DeepSeek. El perfil del titular va en el contexto, para que las respuestas salgan de datos reales y no de suposiciones.</li>
+			<li><strong class="text-white">Claves fuera del código</strong>: la clave de la API se lee de variables de entorno, nunca del repositorio.</li>
+			<li><strong class="text-white">Formulario de contacto conversacional</strong> (<code>/api/contact</code>) con Nodemailer y Gmail, sin salir del chat.</li>
+			<li><strong class="text-white">Interfaz tipo chat</strong> con el mismo estilo HUD que el resto de la web.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Qué aprendí</h2>
+		<p class="mb-4">
+			Un asistente sirve de poco si el contexto que recibe no está bien escrito. Cuidar el texto del perfil que
+			se le pasa importa tanto como el código que hace la llamada, y hay que revisar las respuestas con preguntas
+			reales de visitantes.
+		</p>
+	</main>
+</Layout>

@@ -11,14 +11,16 @@ import "@fontsource/jetbrains-mono/500.css";
 interface Props {
 	title: string;
 	description: string;
+	lang?: string;
+	alternates?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = "es", alternates = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -46,9 +48,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content="https://www.rohdev.es/brand/og-image.png" />
 		<ViewTransitions />
+		{alternates && (
+			<>
+				<link rel="alternate" hreflang="es" href={new URL("/", Astro.site)} />
+				<link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />
+				<link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site)} />
+			</>
+		)}
 		<slot name="head" />
 	</head>
 	<body class="bg-[#050810] text-white min-h-screen">
+		<a
+			href="#contenido"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-cyan-500 focus:text-black focus:px-4 focus:py-2 focus:rounded"
+			>{lang === "en" ? "Skip to content" : "Saltar al contenido"}</a
+		>
 		<!-- Cursor sci-fi scanner -->
 		<div id="crosshair" class="crosshair" aria-hidden="true">
 			<svg
@@ -187,14 +201,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 		<div class="relative z-10 flex flex-col min-h-screen">
 			<Header />
-			<main class="flex-1">
+			<main id="contenido" class="flex-1">
 				<slot />
 			</main>
 			<Footer />
 		</div>
 
 		<!-- Chatbot widget -->
-		<Chatbot />
+		{lang !== "en" && <Chatbot />}
 
 		<style is:global>
 			:root {
