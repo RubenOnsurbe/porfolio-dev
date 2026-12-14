@@ -759,7 +759,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 				});
 				const lerp = (a: number, b: number, t: number) =>
 					a + (b - a) * t;
-				let lastX = NaN, lastY = NaN;
+				let lastX = Infinity, lastY = Infinity;
 				const loop = () => {
 					cx = lerp(cx, tx, 0.14);
 					cy = lerp(cy, ty, 0.14);
