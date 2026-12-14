@@ -17,7 +17,7 @@ Responde siempre en español a no ser que el usuario escriba en otro idioma.
 - LinkedIn: https://www.linkedin.com/in/ruben-onsurbe-heredia-a7895a253/
 - GitHub: https://github.com/RubenOnsurbe
 - Estado: Disponible para trabajar / Open to work
-- Descripción: Técnico Informático y Desarrollador Web apasionado por crear soluciones digitales innovadoras.
+- Descripción: Técnico de Sistemas y Desarrollador Web apasionado por crear soluciones digitales innovadoras.
 
 **EXPERIENCIA LABORAL:**
 
