@@ -89,7 +89,7 @@ Idioma: español. Se prefiere la palabra española cuando es de uso común («de
 
 ---
 
-## Pendiente de confirmar
-1. ¿Fijamos **JetBrains Mono** (u otra) como monoespaciada oficial?
-2. ¿El monograma sigue con Arial o lo pasamos a Onest 700?
-3. ¿Cian claro y verde de estado quedan como colores funcionales, fuera de la paleta de marca?
+## Decisiones tomadas
+1. **Monoespaciada oficial: JetBrains Mono** (400 y 500). Se usa para etiquetas, estados y microtextos. Cargada en la web con `@fontsource`, y como `font-mono` de Tailwind.
+2. **Monograma y textos de marca en Onest 700, convertidos a trazados.** Así los SVG se ven igual en cualquier dispositivo, sin depender de fuentes instaladas. Las líneas técnicas van en JetBrains Mono.
+3. **Colores**: el cian claro `#67e8f9` es un tono del cian de marca, para destacar palabras clave. El verde `#4ade80` queda reservado a estados («ONLINE», «ID_OK») y no se usa como color de marca.

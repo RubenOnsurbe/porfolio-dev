@@ -9,6 +9,9 @@ export default {
 				secondary: 'rgb(139 92 246 / <alpha-value>)',
 				accent: 'rgb(236 72 153 / <alpha-value>)',
 			},
+			fontFamily: {
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+			},
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
