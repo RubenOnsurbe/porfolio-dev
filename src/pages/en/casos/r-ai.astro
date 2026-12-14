@@ -1,0 +1,45 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Case study: R.AI, the portfolio's conversational assistant | Ruben Onsurbe Heredia"
+	description="Case study: a conversational assistant built into an Astro portfolio, answering from the profile and collecting contact requests inside the chat."
+	lang="en"
+>
+	<main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-white/85 leading-relaxed">
+		<a href="/en/#proyectos" class="text-cyan-400 hover:text-cyan-300 text-sm">← Back to selected work</a>
+
+		<h1 class="text-3xl md:text-4xl font-bold text-white mt-6 mb-4">
+			R.AI: an assistant that answers about my profile and collects contact requests
+		</h1>
+		<p class="text-white/60 mb-10">Case study by Ruben Onsurbe Heredia · Astro, DeepSeek API and Nodemailer</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">The problem</h2>
+		<p class="mb-4">
+			A visitor has specific questions: which technologies I use, which projects I have built, where I have
+			worked. Reading the whole site to find that takes time, and often the contact never happens.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">What it does</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Answers questions</strong> about experience, projects, education and skills.</li>
+			<li><strong class="text-white">Collects a contact request</strong> inside the chat: the visitor picks email or phone, writes a message, and it is sent by email.</li>
+			<li><strong class="text-white">Suggests questions</strong> when it opens, so visitors know where to start.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">How it is built</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Own Astro endpoint</strong> (<code>/api/chat</code>) that calls the DeepSeek API. The profile is passed as context, so answers come from real data.</li>
+			<li><strong class="text-white">Keys outside the code</strong>: the API key is read from environment variables, never from the repository.</li>
+			<li><strong class="text-white">Conversational contact form</strong> (<code>/api/contact</code>) with Nodemailer and Gmail, without leaving the chat.</li>
+			<li><strong class="text-white">Chat interface</strong> in the same HUD style as the rest of the site.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">What I learned</h2>
+		<p class="mb-4">
+			An assistant is only as good as the context it receives. Writing the profile text it reads matters as much
+			as the code that makes the call, and answers should be checked against real visitor questions.
+		</p>
+	</main>
+</Layout>

@@ -1,0 +1,65 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Case study: how I took this portfolio to SEO 100 and 116 KiB | Ruben Onsurbe Heredia"
+	description="Case study: metadata, sitemap, images and performance of an Astro portfolio on Vercel, with measured Lighthouse results."
+	lang="en"
+>
+	<main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-white/85 leading-relaxed">
+		<a href="/en/#proyectos" class="text-cyan-400 hover:text-cyan-300 text-sm">← Back to selected work</a>
+
+		<h1 class="text-3xl md:text-4xl font-bold text-white mt-6 mb-4">
+			How I took this portfolio to SEO 100 and from 346 KiB to 116 KiB
+		</h1>
+		<p class="text-white/60 mb-10">Case study by Ruben Onsurbe Heredia · Astro 4, Tailwind and Vercel</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Starting point</h2>
+		<p class="mb-4">
+			The portfolio worked, but it lacked basic pieces for search engines: no sitemap, robots.txt, canonical tag
+			or structured data. Mobile Lighthouse also flagged heavy images, accessibility issues and animations that
+			recalculated the layout on every frame.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">What I did</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Technical SEO:</strong> sitemap generated at build time, robots.txt pointing to the canonical host <code>www.rohdev.es</code>, and a canonical tag per page.</li>
+			<li><strong class="text-white">Structured data:</strong> Person JSON-LD with the full name, name variants and linked profiles.</li>
+			<li><strong class="text-white">Images:</strong> the profile photo went from 251 KB to 14 KB in WebP, with preload and high priority for the hero image.</li>
+			<li><strong class="text-white">Caching:</strong> headers in <code>vercel.json</code>: one year for hashed assets, one week for images and PDFs.</li>
+			<li><strong class="text-white">Animations:</strong> those that moved <code>top</code> now use <code>transform</code>, and a button glow uses <code>opacity</code> instead of animating <code>box-shadow</code>.</li>
+			<li><strong class="text-white">Accessibility:</strong> accessible names on icon-only buttons, lists with only <code>li</code> children, and no overlapping text animations.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Measured results</h2>
+		<div class="overflow-x-auto rounded-xl border border-white/10 mb-4">
+			<table class="w-full text-left text-sm">
+				<thead class="bg-white/5 text-white/70">
+					<tr>
+						<th class="p-3">Metric</th>
+						<th class="p-3">Before</th>
+						<th class="p-3">After</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-white/10">
+					<tr><td class="p-3">Performance (mobile)</td><td class="p-3">77</td><td class="p-3">87</td></tr>
+					<tr><td class="p-3">Accessibility</td><td class="p-3">90</td><td class="p-3">100</td></tr>
+					<tr><td class="p-3">SEO</td><td class="p-3">100</td><td class="p-3">100</td></tr>
+					<tr><td class="p-3">Cumulative Layout Shift (CLS)</td><td class="p-3">0.19</td><td class="p-3">0.03</td></tr>
+					<tr><td class="p-3">Total download weight</td><td class="p-3">346 KiB</td><td class="p-3">116 KiB</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="text-white/50 text-sm mb-4">
+			Measured with Lighthouse in mobile mode. The "after" figures come from the latest published measurement.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">What I learned</h2>
+		<p class="mb-4">
+			Most of the gain didn't come from business logic, but from delivery details: image size, caching and
+			animations. A Lighthouse report points at the problem, but you have to read each audit's details to find
+			the element that causes it.
+		</p>
+	</main>
+</Layout>

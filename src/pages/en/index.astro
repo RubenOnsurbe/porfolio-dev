@@ -9,6 +9,7 @@ import Layout from "../../layouts/Layout.astro";
 	alternates
 >
 	<main class="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+		<section id="sobre-mi">
 		<p class="font-mono text-xs uppercase tracking-widest text-cyan-300 mb-4">
 			Available for work
 		</p>
@@ -30,25 +31,32 @@ import Layout from "../../layouts/Layout.astro";
 			<a href="/files/cv.pdf" download class="px-6 py-3 bg-white/5 border border-white/20 text-white rounded-lg hover:bg-white/10 transition font-medium">Download CV</a>
 		</div>
 
+		</section>
+
+		<section id="proyectos">
 		<h2 class="text-3xl font-bold text-white mb-6">Selected work</h2>
 		<ul class="space-y-4 mb-12">
 			<li class="rounded-xl border border-white/10 bg-white/5 p-5">
-				<a href="/casos/portfolio-astro" class="text-lg font-semibold text-white hover:text-cyan-300">This portfolio: SEO and performance</a>
+				<a href="/en/casos/portfolio-astro" class="text-lg font-semibold text-white hover:text-cyan-300">This portfolio: SEO and performance</a>
 				<p class="text-white/70 mt-1">Astro site on Vercel: SEO 100 and accessibility 100 in mobile Lighthouse.</p>
 			</li>
 			<li class="rounded-xl border border-white/10 bg-white/5 p-5">
-				<a href="/casos/r-ai" class="text-lg font-semibold text-white hover:text-cyan-300">R.AI: conversational assistant</a>
+				<a href="/en/casos/r-ai" class="text-lg font-semibold text-white hover:text-cyan-300">R.AI: conversational assistant</a>
 				<p class="text-white/70 mt-1">Answers questions about my profile and collects contact requests inside the chat.</p>
 			</li>
 			<li class="rounded-xl border border-white/10 bg-white/5 p-5">
-				<a href="/casos/htdocsmanager" class="text-lg font-semibold text-white hover:text-cyan-300">HTDOCSManager</a>
+				<a href="/en/casos/htdocsmanager" class="text-lg font-semibold text-white hover:text-cyan-300">HTDOCSManager</a>
 				<p class="text-white/70 mt-1">Python tool that opens projects in VS Code and deploys them to XAMPP.</p>
 			</li>
 		</ul>
 
-		<p class="text-white/50 text-sm">
-			The case studies are currently written in Spanish. The full portfolio is available on the
-			<a href="/" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">Spanish home page</a>.
+		</section>
+
+		<section id="contacto" class="text-white/60 text-sm">
+		<p>
+			Contact: <a href="mailto:ruben.onsurbe@gmail.com" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">ruben.onsurbe@gmail.com</a>.
+			Full portfolio in Spanish on the <a href="/" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">home page</a>.
 		</p>
+		</section>
 	</main>
 </Layout>

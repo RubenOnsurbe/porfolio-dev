@@ -1,0 +1,39 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Case study: HTDOCSManager, from project to XAMPP in one step | Ruben Onsurbe Heredia"
+	description="Case study: a Python tool that opens projects in VS Code and deploys them to the XAMPP folder without copying them by hand."
+	lang="en"
+>
+	<main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-20 text-white/85 leading-relaxed">
+		<a href="/en/#proyectos" class="text-cyan-400 hover:text-cyan-300 text-sm">← Back to selected work</a>
+
+		<h1 class="text-3xl md:text-4xl font-bold text-white mt-6 mb-4">
+			HTDOCSManager: from project to XAMPP without copying folders by hand
+		</h1>
+		<p class="text-white/60 mb-10">Case study by Ruben Onsurbe Heredia · Python</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">The problem</h2>
+		<p class="mb-4">
+			To test a project locally with XAMPP you have to copy or move it into the <code>htdocs</code> folder,
+			adjust paths and then open it in your editor. Each project repeats the same steps, and it is easy to pick
+			the wrong folder.
+		</p>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">What it does</h2>
+		<ul class="list-disc pl-6 space-y-3 mb-4">
+			<li><strong class="text-white">Opens each project</strong> directly in VS Code.</li>
+			<li><strong class="text-white">Automates the deployment</strong> to the XAMPP folder, without moving or reconfiguring directories by hand.</li>
+		</ul>
+
+		<h2 class="text-2xl font-bold text-white mt-10 mb-3">Download</h2>
+		<p class="mb-4">
+			The latest version is in the
+			<a href="https://github.com/RubenOnsurbe/HTDOCSManager/releases" target="_blank" rel="noopener" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">GitHub releases</a>.
+			The source code is in the
+			<a href="https://github.com/RubenOnsurbe/HTDOCSManager" target="_blank" rel="noopener" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">repository</a>.
+		</p>
+	</main>
+</Layout>

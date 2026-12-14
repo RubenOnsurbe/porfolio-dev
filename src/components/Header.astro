@@ -1,3 +1,12 @@
+---
+const { lang = "es" } = Astro.props as { lang?: string };
+const base = lang === "en" ? "/en/" : "/";
+const hrefFor = (id: string) => (lang === "en" && ["experiencia", "educacion", "habilidades-tecnicas"].includes(id) ? "/" : base) + "#" + id;
+const t =
+	lang === "en"
+		? { home: "Home", about: "About", experience: "Experience", education: "Education", work: "Projects", skills: "Skills", contact: "Contact" }
+		: { home: "Inicio", about: "Sobre", experience: "Experiencia", education: "Educación", work: "Proyectos", skills: "Habilidades", contact: "Contacto" };
+---
 <header
     class="sticky top-0 z-40 backdrop-blur-md bg-black/40 border-b border-white/10"
 >
@@ -43,47 +52,47 @@
             class="hidden md:flex flex-col md:flex-row gap-1 md:gap-1"
         >
             <a
-                href="#sobre-mi"
+                href={base + "#sobre-mi"}
                 data-section="sobre-mi"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Inicio</a
+                >{t.home}</a
             >
             <a
-                href="#sobre-mi"
+                href={base + "#sobre-mi"}
                 data-section="sobre-mi"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Sobre</a
+                >{t.about}</a
             >
             <a
-                href="#experiencia"
+                href={hrefFor("experiencia")}
                 data-section="experiencia"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Experiencia</a
+                >{t.experience}</a
             >
             <a
-                href="#educacion"
+                href={hrefFor("educacion")}
                 data-section="educacion"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Educación</a
+                >{t.education}</a
             >
             <a
-                href="#proyectos"
+                href={base + "#proyectos"}
                 data-section="proyectos"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Proyectos</a
+                >{t.work}</a
             >
             <a
-                href="#habilidades-tecnicas"
+                href={hrefFor("habilidades-tecnicas")}
                 data-section="habilidades-tecnicas"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Habilidades</a
+                >{t.skills}</a
             >
             <a
                 id="header-contact-link"
-                href="#contacto"
+                href={base + "#contacto"}
                 data-section="contacto"
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
-                >Contacto</a
+                >{t.contact}</a
             >
         </nav>
     </div>
