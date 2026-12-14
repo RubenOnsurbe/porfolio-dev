@@ -34,7 +34,7 @@ const isArray = Array.isArray(description);
     <!-- Descripción -->
     {
         isArray ? (
-            <ul class="mb-6 text-sm font-normal text-white/80 space-y-4">
+            <div class="mb-6 text-sm font-normal text-white/80 space-y-4">
                 {(
                     description as (
                         | string
@@ -63,7 +63,7 @@ const isArray = Array.isArray(description);
                         </div>
                     ),
                 )}
-            </ul>
+            </div>
         ) : (
             <p class="mb-6 text-sm font-normal text-white/80 leading-relaxed">
                 {description}
