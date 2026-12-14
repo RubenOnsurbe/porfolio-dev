@@ -128,6 +128,7 @@ const PROJECTS = [
             "Una aplicación diseñada para gestionar proyectos de desarrollo de forma eficiente. Permite abrirlos instantáneamente en VS Code y automatiza su despliegue en la carpeta de XAMPP, eliminando la necesidad de mover o reconfigurar directorios manualmente y optimizando el flujo de trabajo.",
         image: "/projects/htdocsmanager.svg",
         github: "https://github.com/RubenOnsurbe/HTDOCSManager",
+        download: "https://github.com/RubenOnsurbe/HTDOCSManager/releases",
         tags: [TAGS.PYTHON],
     },
     {
@@ -168,6 +169,7 @@ const PROJECTS = [
                 tags,
                 link,
                 github,
+                download,
                 front,
                 back,
                 documentation,
@@ -233,6 +235,12 @@ const PROJECTS = [
                                 <LinkButton href={link}>
                                     <Link class="size-4" />
                                     Preview
+                                </LinkButton>
+                            )}
+                            {download && (
+                                <LinkButton href={download}>
+                                    <GitHub class="size-4" />
+                                    Descargar
                                 </LinkButton>
                             )}
                             {documentation && (
