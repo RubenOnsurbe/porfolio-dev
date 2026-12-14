@@ -11,10 +11,11 @@ if (fs.existsSync(functionsDir)) {
       if (fs.existsSync(configPath)) {
         try {
           const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-          if (config.runtime === 'nodejs18.x') {
-            config.runtime = 'nodejs20.x';
+          if (['nodejs18.x', 'nodejs20.x'].includes(config.runtime)) {
+            const previous = config.runtime;
+            config.runtime = 'nodejs26.x';
             fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
-            console.log(`[fix-runtime] Updated ${entry.name} runtime from nodejs18.x to nodejs20.x`);
+            console.log(`[fix-runtime] Updated ${entry.name} runtime from ${previous} to nodejs26.x`);
           }
         } catch (err) {
           console.error(`[fix-runtime] Failed to update ${configPath}:`, err);
