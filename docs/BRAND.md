@@ -13,7 +13,7 @@ Referencia: la web en producción y `public/brand/` (revisada el 14/12/2026). Lo
 | Fondo | `#050810` | Fondo de todas las piezas. Nunca blanco ni gris claro. | — |
 | Texto principal | `#FFFFFF` | Nombre, titulares. | 20:1 |
 | Texto secundario | blanco al 80 % (`rgba(255,255,255,.8)`) | Párrafos, descripciones. | 12,6:1 |
-| Texto terciario | blanco al 45 % | Metadatos, fechas, etiquetas. Mínimo 12 px. | 4,8:1 |
+| Texto terciario | blanco al 60 % | Metadatos, fechas, etiquetas. Mínimo 12 px. Por debajo del 60 % no cumple contraste AA. | 7,3:1 |
 | Decorativo | blanco al 25 % o menos | Retículas, líneas de escaneo, marcos. Nunca texto informativo. | 2,1:1 |
 | Cian | `#0ea5e9` | Acento principal: marcas de mira, iconos, enlaces, prompt `$`. | 7,2:1 |
 | Violeta | `#8b5cf6` | Acento intermedio del degradado. | 4,7:1 |
