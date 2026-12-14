@@ -9,19 +9,17 @@ const enPath = lang === "en" ? path : path === "/" ? "/en/" : "/en" + path;
 const menuLabel = lang === "en" ? "Open menu" : "Abrir menú";
 const t =
 	lang === "en"
-		? { home: "Home", about: "About", experience: "Experience", education: "Education", work: "Projects", skills: "Skills", contact: "Contact" }
-		: { home: "Inicio", about: "Sobre", experience: "Experiencia", education: "Educación", work: "Proyectos", skills: "Habilidades", contact: "Contacto" };
+		? { home: "Home", about: "About", experience: "Experience", education: "Education", work: "Projects", skills: "Skills", cases: "Case studies", contact: "Contact" }
+		: { home: "Inicio", about: "Sobre", experience: "Experiencia", education: "Educación", work: "Proyectos", skills: "Habilidades", cases: "Casos", contact: "Contacto" };
 ---
 <header
     class="sticky top-0 z-40 backdrop-blur-md bg-black/40 border-b border-white/10"
 >
     <div
-        class="flex justify-between items-center py-4 w-full xl:w-[1120px] mx-auto px-4 md:px-6"
+        class="flex flex-wrap justify-between items-center py-4 w-full xl:w-[1120px] mx-auto px-4 md:px-6"
     >
         <a
-            target="_blank"
-            rel="noopener"
-            href="/rdev.jpg"
+            href={base}
             class="group flex-shrink-0"
         >
             <img
@@ -36,7 +34,7 @@ const t =
             <button
                 id="menu-button"
                 aria-label={menuLabel}
-                class="text-white hover:text-cyan-400 focus:outline-none p-2"
+                class="text-white hover:text-cyan-400 focus:outline-none p-3"
             >
                 <svg
                     class="h-6 w-6"
@@ -54,11 +52,10 @@ const t =
         </div>
         <nav
             id="menu"
-            class="hidden md:flex flex-col md:flex-row gap-1 md:gap-1"
+            class="hidden md:flex w-full md:w-auto flex-col md:flex-row gap-1 md:gap-1"
         >
             <a
-                href={base + "#sobre-mi"}
-                data-section="sobre-mi"
+                href={base}
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >{t.home}</a
             >
@@ -92,6 +89,7 @@ const t =
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >{t.skills}</a
             >
+            <a href={hrefFor("casos")} data-section="casos" class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative">{t.cases}</a>
             <a
                 id="header-contact-link"
                 href={base + "#contacto"}
@@ -110,7 +108,7 @@ const t =
                     lang="es"
                     aria-current={lang === "es" ? "true" : undefined}
                     class:list={[
-                        "px-2 py-1 rounded transition",
+                        "px-3 py-2.5 rounded transition",
                         lang === "es" ? "text-cyan-400 font-bold" : "text-white/60 hover:text-cyan-400",
                     ]}>ES</a
                 >
@@ -120,7 +118,7 @@ const t =
                     lang="en"
                     aria-current={lang === "en" ? "true" : undefined}
                     class:list={[
-                        "px-2 py-1 rounded transition",
+                        "px-3 py-2.5 rounded transition",
                         lang === "en" ? "text-cyan-400 font-bold" : "text-white/60 hover:text-cyan-400",
                     ]}>EN</a
                 >
@@ -200,7 +198,7 @@ const t =
         // Observe all sections that have matching nav links
         document
             .querySelectorAll(
-                "#sobre-mi, #experiencia, #educacion, #proyectos, #habilidades-tecnicas",
+                "#sobre-mi, #experiencia, #educacion, #proyectos, #casos, #habilidades-tecnicas",
             )
             .forEach((el) => observer.observe(el));
     });

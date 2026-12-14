@@ -44,11 +44,9 @@ try {
 							class="block h-full rounded-xl border border-white/10 bg-black/20 p-4 hover:border-cyan-400/50 transition"
 						>
 							<span class="font-semibold text-white break-all">{r.name}</span>
-							<span class="block text-sm text-white/65 mt-1 line-clamp-2">
-								{r.description ?? (lang === "en" ? "No description" : "Sin descripción")}
-							</span>
+							{r.description && <span class="block text-sm text-white/65 mt-1 line-clamp-2">{r.description}</span>}
 							<span class="block font-mono text-xs text-white/60 mt-3">
-								{lang === "en" ? "Updated" : "Actualizado"} {r.pushed}
+								{`${lang === "en" ? "Updated" : "Actualizado"} ${r.pushed}`}
 							</span>
 						</a>
 					</li>

@@ -5,7 +5,7 @@ const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
 
 const EDUCATION_ES = [
     {
-        title: "Grado Superior en Diseño de Aplicaciones Web",
+        title: "Grado Superior en Desarrollo de Aplicaciones Web",
         description: "IES Ciudad Escolar, Madrid",
     },
     {
@@ -62,7 +62,7 @@ const COURSES = lang === "en" ? COURSES_EN : COURSES_ES;
 
     {
         EDUCATION.map((education) => (
-            <li class="relative pl-20">
+            <li class="relative pl-14 md:pl-20">
                 <EducationItem
                     title={education.title}
                     description={education.description}
@@ -85,7 +85,7 @@ const COURSES = lang === "en" ? COURSES_EN : COURSES_ES;
             <ol class="relative space-y-8">
                 <li aria-hidden="true" class="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-violet-500 via-pink-500 to-cyan-500 shadow-lg shadow-violet-500/50"></li>
                 {COURSES.map((course) => (
-                    <li class="relative pl-20">
+                    <li class="relative pl-14 md:pl-20">
                         <EducationItem
                             title={course.title}
                             description={course.description}
