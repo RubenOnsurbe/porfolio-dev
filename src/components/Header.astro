@@ -1,7 +1,12 @@
 ---
 const { lang = "es" } = Astro.props as { lang?: string };
 const base = lang === "en" ? "/en/" : "/";
-const hrefFor = (id: string) => (lang === "en" && ["experiencia", "educacion", "habilidades-tecnicas"].includes(id) ? "/" : base) + "#" + id;
+const hrefFor = (id: string) => base + "#" + id;
+// Selector de idioma: misma página en el otro idioma (/casos/x <-> /en/casos/x)
+const path = Astro.url.pathname;
+const esPath = lang === "en" ? path.replace(/^\/en(?=\/|$)/, "") || "/" : path;
+const enPath = lang === "en" ? path : path === "/" ? "/en/" : "/en" + path;
+const menuLabel = lang === "en" ? "Open menu" : "Abrir menú";
 const t =
 	lang === "en"
 		? { home: "Home", about: "About", experience: "Experience", education: "Education", work: "Projects", skills: "Skills", contact: "Contact" }
@@ -30,7 +35,7 @@ const t =
         <div class="md:hidden">
             <button
                 id="menu-button"
-                aria-label="Abrir menú"
+                aria-label={menuLabel}
                 class="text-white hover:text-cyan-400 focus:outline-none p-2"
             >
                 <svg
@@ -94,6 +99,32 @@ const t =
                 class="nav-link px-3 py-2 text-sm font-medium text-white/80 hover:text-cyan-400 transition relative"
                 >{t.contact}</a
             >
+                    <div
+                class="flex items-center gap-1 ml-2 pl-3 border-l border-white/10 font-mono text-xs"
+                role="group"
+                aria-label="Idioma / Language"
+            >
+                <a
+                    href={esPath}
+                    hreflang="es"
+                    lang="es"
+                    aria-current={lang === "es" ? "true" : undefined}
+                    class:list={[
+                        "px-2 py-1 rounded transition",
+                        lang === "es" ? "text-cyan-400 font-bold" : "text-white/60 hover:text-cyan-400",
+                    ]}>ES</a
+                >
+                <a
+                    href={enPath}
+                    hreflang="en"
+                    lang="en"
+                    aria-current={lang === "en" ? "true" : undefined}
+                    class:list={[
+                        "px-2 py-1 rounded transition",
+                        lang === "en" ? "text-cyan-400 font-bold" : "text-white/60 hover:text-cyan-400",
+                    ]}>EN</a
+                >
+            </div>
         </nav>
     </div>
 </header>

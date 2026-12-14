@@ -1,7 +1,9 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
 
-const EXPERIENCE = [
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
+
+const EXPERIENCE_ES = [
     {
         date: "Febrero 2025 - Actualidad",
         title: "Desarrollador de Software | Flops Ingeniería",
@@ -62,12 +64,76 @@ const EXPERIENCE = [
         link: "https://www.certelia.com/",
     },
 ];
+
+const EXPERIENCE_EN = [
+    {
+        date: "February 2025 - Present",
+        title: "Software Developer | Flops Ingeniería",
+        description: [
+            {
+                title: "Web Development and Applications",
+                items: [
+                    "Custom web applications for educational and business environments",
+                    "Web design, logo design and brand visual identity",
+                    "Online shops with PrestaShop and corporate websites in WordPress",
+                    "Kit Digital projects to digitise small and medium businesses",
+                ],
+            },
+        ],
+        link: "http://www.flopsingenieria.com/",
+    },
+    {
+        date: "October 2024 - Present",
+        title: "Systems Technician | Flops Ingeniería",
+        description: [
+            {
+                title: "Support and Administration — La Devesa School (Elche)",
+                items: [
+                    "Technical support for more than 1,000 students (primary 4th year → 2nd year of baccalaureate) and all school staff",
+                    "Inventory and asset management with GLPI; task automation with PowerShell scripts",
+                    "Yearly device deployment across several schools in the Valencian Community",
+                    "Maintenance of interactive displays in every classroom (ages 2 → 17)",
+                    "Administration of the Microsoft 365 environment, Azure AD and the school network",
+                ],
+            },
+        ],
+        link: "http://www.flopsingenieria.com/",
+    },
+    {
+        date: "April 2024 - June 2024",
+        title: "DAW Internship | Somos Crater",
+        description: [
+            {
+                title: "Brand management application development",
+                items: [
+                    "Frontend and backend development of a web application for brand management",
+                    "Technologies: Angular, TypeScript, Node.js and a relational database",
+                ],
+            },
+        ],
+        link: "https://somoscrater.es/",
+        carta: "/cartas/CartaCrater.pdf",
+    },
+    {
+        date: "April 2022 - June 2022",
+        title: "Erasmus SMR Internship | French school (France)",
+        description: "Erasmus grant: maintenance and repair of IT equipment at a secondary school in northern France.",
+    },
+    {
+        date: "March 2022 - April 2022",
+        title: "SMR Internship | Certelia",
+        description: "Development in Visual Basic of a customer data management application.",
+        link: "https://www.certelia.com/",
+    },
+];
+
+const EXPERIENCE = lang === "en" ? EXPERIENCE_EN : EXPERIENCE_ES;
 ---
 
 <ol class="relative space-y-8">
 	<!-- Línea vertical central -->
 	<li aria-hidden="true" class="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500 via-violet-500 to-pink-500 shadow-lg shadow-cyan-500/50"></li>
-	
+
 	{
 		EXPERIENCE.map((experience) => (
 			<li class="relative pl-20">
@@ -75,7 +141,7 @@ const EXPERIENCE = [
 				<div class="absolute left-0 top-2 w-12 h-12 rounded-full border-2 border-cyan-400 bg-black shadow-lg shadow-cyan-500/60 flex items-center justify-center group/dot hover:border-violet-400 hover:shadow-violet-500/60 transition-all duration-300">
 					<div class="w-3 h-3 rounded-full bg-gradient-to-br from-cyan-400 to-violet-400"></div>
 				</div>
-				<ExperienceItem {...experience} />
+				<ExperienceItem {...experience} lang={lang} />
 			</li>
 		))
 	}

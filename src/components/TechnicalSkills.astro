@@ -109,6 +109,31 @@ const skills = {
         },
     ],
 };
+
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
+const DESC_EN: Record<string, string> = {
+    "Interfaces de usuario para proyectos corporativos.": "User interfaces for corporate projects.",
+    "Sitios web estáticos y portfolios modernos.": "Static websites and modern portfolios.",
+    "Componentes reutilizables y SPAs.": "Reusable components and SPAs.",
+    "Tipado estático en proyectos frontend y backend.": "Static typing in frontend and backend projects.",
+    "Maquetación semántica y estilos responsivos.": "Semantic markup and responsive styles.",
+    "Estilos utilitarios y diseño de interfaces.": "Utility-first styling and interface design.",
+    "Desarrollo de sitios web y personalización de temas.": "Website development and theme customisation.",
+    "Maquetación visual avanzada en WordPress.": "Advanced visual layouts in WordPress.",
+    "Aplicaciones web y APIs RESTful en PHP.": "Web applications and RESTful APIs in PHP.",
+    "Servicios backend y scripts de automatización.": "Backend services and automation scripts.",
+    "Desarrollo web del lado del servidor.": "Server-side web development.",
+    "Diseño y gestión de bases de datos relacionales.": "Relational database design and management.",
+    "Scripts, automatización y desarrollo backend.": "Scripts, automation and backend development.",
+    "Control de versiones y colaboración en proyectos.": "Version control and collaboration on projects.",
+    "App Service, Blob Storage y Azure Active Directory.": "App Service, Blob Storage and Azure Active Directory.",
+    "Teams y SharePoint en entornos corporativos.": "Teams and SharePoint in corporate environments.",
+    "Automatización de flujos de trabajo y procesos.": "Workflow and process automation.",
+    "Administración de sistemas y scripting.": "System administration and scripting.",
+    "Diseño e integración de servicios externos.": "Design and integration of external services.",
+    "Gestión de activos, incidencias y helpdesk corporativo.": "Asset management, incident tracking and corporate helpdesk.",
+};
+const L: { tech: string } = lang === "en" ? { tech: "Technical" } : { tech: "Técnicas" };
 ---
 
 <div class="space-y-12">
@@ -134,7 +159,7 @@ const skills = {
                                 {skill.name}
                             </h4>
                             <p class="text-xs text-white/45 leading-relaxed">
-                                {skill.desc}
+                                {lang === "en" ? DESC_EN[skill.desc] : skill.desc}
                             </p>
                         </div>
                     </li>
@@ -164,7 +189,7 @@ const skills = {
                                 {skill.name}
                             </h4>
                             <p class="text-xs text-white/45 leading-relaxed">
-                                {skill.desc}
+                                {lang === "en" ? DESC_EN[skill.desc] : skill.desc}
                             </p>
                         </div>
                     </li>
@@ -179,7 +204,7 @@ const skills = {
             <span
                 class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full"
             ></span>
-            Técnicas
+            {L.tech}
             <span
                 class="ml-2 text-xs font-mono font-normal text-blue-400/60 tracking-widest bg-blue-400/5 border border-blue-400/15 px-2 py-0.5 rounded-full"
                 >Microsoft · Azure · DevOps</span
@@ -200,7 +225,7 @@ const skills = {
                                 {skill.name}
                             </h4>
                             <p class="text-xs text-white/45 leading-relaxed">
-                                {skill.desc}
+                                {lang === "en" ? DESC_EN[skill.desc] : skill.desc}
                             </p>
                         </div>
                     </li>

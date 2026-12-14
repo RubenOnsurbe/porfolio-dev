@@ -1,5 +1,7 @@
 ---
-const CASES = [
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
+
+const CASES_ES = [
 	{
 		title: "Este portfolio: de 346 KiB a 116 KiB y SEO 100",
 		context:
@@ -40,6 +42,53 @@ const CASES = [
 		href: "/casos/htdocsmanager",
 	},
 ];
+
+const CASES_EN = [
+	{
+		title: "This portfolio: from 346 KiB to 116 KiB and SEO 100",
+		context:
+			"Astro portfolio deployed on Vercel. Goal: get Google to index it and keep the site fast on mobile too.",
+		decisions: [
+			"Per-page metadata: canonical, Open Graph and Person JSON-LD.",
+			"Automatic sitemap and robots.txt using the canonical host.",
+			"Optimised profile photo (251 KB to 14 KB) and static asset caching on Vercel.",
+			"Animations that don't force layout recalculation on every frame.",
+		],
+		result:
+			"Mobile Lighthouse: SEO 100, best practices 100, accessibility 100 and performance from 77 to 87. CLS from 0.19 to 0.03.",
+		href: "/en/casos/portfolio-astro",
+	},
+	{
+		title: "R.AI: a conversational assistant built into the website",
+		context:
+			"An assistant that answers questions about experience, projects and education, and collects contact details without leaving the chat.",
+		decisions: [
+			"Own Astro endpoint that queries the DeepSeek API with the profile as context.",
+			"Conversational contact form that sends the message by email.",
+			"Chat interface in the same HUD style as the rest of the site.",
+		],
+		result:
+			"A visitor can learn about the profile and leave a contact message without filling in a traditional form.",
+		href: "/en/casos/r-ai",
+	},
+	{
+		title: "HTDOCSManager: from project to XAMPP in one click",
+		context:
+			"A Python application to manage development projects and move them into the XAMPP folder without copying them by hand.",
+		decisions: [
+			"Opens each project directly in VS Code.",
+			"Automates deployment to the XAMPP folder.",
+		],
+		result:
+			"Fewer repeated steps when testing local projects. Download the latest version from the GitHub releases.",
+		href: "/en/casos/htdocsmanager",
+	},
+];
+
+const L = lang === "en"
+	? { result: "Result", readMore: "Read the full case study →" }
+	: { result: "Resultado", readMore: "Leer el caso completo →" };
+const CASES = lang === "en" ? CASES_EN : CASES_ES;
 ---
 
 <div class="grid grid-cols-1 gap-8">
@@ -55,7 +104,7 @@ const CASES = [
 				</ul>
 				<p class="text-cyan-300 font-medium">
 					<span class="font-mono text-xs uppercase tracking-widest text-white/50 block mb-1">
-						Resultado
+						{L.result}
 					</span>
 					{c.result}
 				</p>
@@ -64,7 +113,7 @@ const CASES = [
 						href={c.href}
 						class="inline-block mt-5 text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
 					>
-						Leer el caso completo →
+						{L.readMore}
 					</a>
 				)}
 			</article>

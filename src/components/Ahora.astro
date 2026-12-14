@@ -1,5 +1,6 @@
 ---
 // Se carga al generar la web (build). Si GitHub no responde, la sección no se muestra.
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
 let repos: { name: string; url: string; description: string | null; pushed: string }[] = [];
 try {
 	const res = await fetch(
@@ -15,7 +16,7 @@ try {
 				name: r.name,
 				url: r.html_url,
 				description: r.description ?? null,
-				pushed: new Date(r.pushed_at).toLocaleDateString("es-ES", {
+				pushed: new Date(r.pushed_at).toLocaleDateString(lang === "en" ? "en-GB" : "es-ES", {
 					day: "2-digit",
 					month: "short",
 					year: "numeric",
@@ -31,7 +32,7 @@ try {
 	repos.length > 0 && (
 		<div class="rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.04] p-6 md:p-8">
 			<p class="font-mono text-xs uppercase tracking-widest text-cyan-300 mb-4">
-				Ahora · última actividad en GitHub
+				{lang === "en" ? "Now · latest activity on GitHub" : "Ahora · última actividad en GitHub"}
 			</p>
 			<ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
 				{repos.map((r) => (
@@ -44,10 +45,10 @@ try {
 						>
 							<span class="font-semibold text-white break-all">{r.name}</span>
 							<span class="block text-sm text-white/65 mt-1 line-clamp-2">
-								{r.description ?? "Sin descripción"}
+								{r.description ?? (lang === "en" ? "No description" : "Sin descripción")}
 							</span>
 							<span class="block font-mono text-xs text-white/60 mt-3">
-								Actualizado {r.pushed}
+								{lang === "en" ? "Updated" : "Actualizado"} {r.pushed}
 							</span>
 						</a>
 					</li>

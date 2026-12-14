@@ -1,33 +1,56 @@
 ---
 import EducationItem from "./EducationItem.astro";
 
-const EDUCATION = [
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
+
+const EDUCATION_ES = [
     {
         title: "Grado Superior en Diseño de Aplicaciones Web",
         description: "IES Ciudad Escolar, Madrid",
     },
     {
-        title: "Grado Medio de Sistemas Microinformaticos y Redes",
-        description: "IES Angel Corella, Colmenar Viejo, Madrid",
+        title: "Grado Medio de Sistemas Microinformáticos y Redes",
+        description: "IES Ángel Corella, Colmenar Viejo, Madrid",
     },
     {
-        title: "Educacion Secundaria Obligatoria",
+        title: "Educación Secundaria Obligatoria",
         description: "IES Sierra de Guadarrama, Soto del Real, Madrid",
     },
 ];
 
-const COURSES = [
-    // Añade aquí tus cursos
-    // {
-    //     title: "Nombre del curso",
-    //     description: "Plataforma o institución · Año",
-    // },
+const EDUCATION_EN = [
+    {
+        title: "Higher Vocational Degree in Web Application Development",
+        description: "IES Ciudad Escolar, Madrid",
+    },
+    {
+        title: "Intermediate Vocational Degree in Microcomputer Systems and Networks",
+        description: "IES Ángel Corella, Colmenar Viejo, Madrid",
+    },
+    {
+        title: "Compulsory Secondary Education (ESO)",
+        description: "IES Sierra de Guadarrama, Soto del Real, Madrid",
+    },
+];
+
+const COURSES_ES = [
     {
         title: "OCNA Wireless",
         description:
-            "Omada | VIGI by TP-Link España · Expedicion: jul. 2026 · Vencimiento: jul. 2029 · ID de la credencial: 8A95011D563E4359",
+            "Omada | VIGI by TP-Link España · Expedición: jul. 2026 · Vencimiento: jul. 2029 · ID de la credencial: 8A95011D563E4359",
     },
 ];
+
+const COURSES_EN = [
+    {
+        title: "OCNA Wireless",
+        description:
+            "Omada | VIGI by TP-Link Spain · Issued: Jul 2026 · Expires: Jul 2029 · Credential ID: 8A95011D563E4359",
+    },
+];
+
+const EDUCATION = lang === "en" ? EDUCATION_EN : EDUCATION_ES;
+const COURSES = lang === "en" ? COURSES_EN : COURSES_ES;
 ---
 
 <!-- Formación Académica -->
@@ -56,7 +79,7 @@ const COURSES = [
             <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
                 <span class="inline-block w-8 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500" />
                 <span class="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent">
-                    Cursos y Certificaciones
+                    {lang === "en" ? "Courses and certifications" : "Cursos y Certificaciones"}
                 </span>
             </h3>
             <ol class="relative space-y-8">

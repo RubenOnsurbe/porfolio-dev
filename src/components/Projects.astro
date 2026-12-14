@@ -102,7 +102,7 @@ const TAGS = {
         icon: Python,
     },
 };
-const PROJECTS = [
+const PROJECTS_ES = [
     {
         title: "TFG | Gestion de Clubes Deportivos",
         description:
@@ -157,6 +157,68 @@ const PROJECTS = [
         tags: [TAGS.TYPESCRIPT, TAGS.HTML, TAGS.CSS],
     },
 ];
+
+const PROJECTS_EN = [
+    {
+        title: "Final degree project | Sports Club Management",
+        description:
+            "Web application for managing sports clubs: players, coaches, activities and more.",
+        image: "/projects/tfg.webp",
+        link: "https://sport-team-creator-front.vercel.app/",
+        front: "https://github.com/RubenOnsurbe/SportTeamCreator_Front",
+        back: "https://github.com/RubenOnsurbe/SportsTeamCreator-Back",
+        documentation: "/documents/TFG.pdf",
+        tags: [
+            TAGS.LARAVEL,
+            TAGS.ANGULAR,
+            TAGS.TYPESCRIPT,
+            TAGS.HTML,
+            TAGS.CSS,
+            TAGS.MYSQL,
+            TAGS.PHP,
+        ],
+    },
+    {
+        title: "HTDOCSManager",
+        description:
+            "An application to manage development projects efficiently. It opens them instantly in VS Code and automates their deployment to the XAMPP folder, so you don't have to move or reconfigure directories by hand.",
+        image: "/projects/htdocsmanager.svg",
+        github: "https://github.com/RubenOnsurbe/HTDOCSManager",
+        download: "https://github.com/RubenOnsurbe/HTDOCSManager/releases",
+        tags: [TAGS.PYTHON],
+    },
+    {
+        title: "GLPI SSO Plugin",
+        description:
+            "Plugin for GLPI that adds Single Sign-On (SSO) authentication through Microsoft Entra ID (Azure AD). It provides centralised, secure access with corporate tenant credentials, automates user account provisioning and group mapping, and includes an admin panel to configure internal policies.",
+        image: "/projects/glpi-sso.svg",
+        github: "https://github.com/RubenOnsurbe/azuresso",
+        tags: [TAGS.PHP],
+    },
+    {
+        title: "GLPI Floor Maps Plugin",
+        description:
+            "Plugin to display the layout of buildings graphically with interactive floor plans.",
+        image: "/projects/floormap.svg",
+        github: "https://github.com/RubenOnsurbe/floormap",
+        tags: [TAGS.PHP],
+    },
+    {
+        title: "QR Code Generator",
+        description:
+            "Web application to generate QR codes. Create custom QR codes with different styles and colours.",
+        image: "/projects/qrcode.svg",
+        github: "https://github.com/RubenOnsurbe/QR_Code_Generator",
+        link: "https://qr.rohdev.es/",
+        tags: [TAGS.TYPESCRIPT, TAGS.HTML, TAGS.CSS],
+    },
+];
+
+const { lang = "es" } = Astro.props as { lang?: "es" | "en" };
+const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
+const L: { photo: string; download: string } = lang === "en"
+    ? { photo: "Project photo:", download: "Download" }
+    : { photo: "Foto del proyecto:", download: "Descargar" };
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -180,7 +242,7 @@ const PROJECTS = [
                         <div class="skeleton absolute inset-0 bg-gradient-to-r from-white/5 via-white/10 to-white/5 animate-pulse"></div>
                         
                         <img
-                            alt={`Foto del proyecto: ${title}`}
+                            alt={`${L.photo} ${title}`}
                             class="object-cover object-top w-full h-40 transition duration-500 md:group-hover:scale-105 fade-in-image"
                             loading="lazy"
                             decoding="async"
@@ -240,7 +302,7 @@ const PROJECTS = [
                             {download && (
                                 <LinkButton href={download}>
                                     <GitHub class="size-4" />
-                                    Descargar
+                                    {L.download}
                                 </LinkButton>
                             )}
                             {documentation && (
