@@ -1,54 +1,81 @@
-# Astro Starter Kit: Basics
+# Ruben Onsurbe Heredia · Portfolio
+
+Portfolio personal de **Ruben Onsurbe Heredia**, desarrollador web en Elche (España). Web: **[rohdev.es](https://www.rohdev.es/)**
+
+Incluye presentación, experiencia, formación, proyectos, habilidades técnicas, formulario de contacto y **R.AI**, un asistente conversacional integrado en la web.
+
+## Características
+
+- Portfolio de una sola página con secciones de experiencia, formación, proyectos y habilidades.
+- Formulario de contacto que envía los mensajes por correo (Nodemailer + Gmail).
+- Asistente R.AI con respuestas generadas por la API de DeepSeek.
+- SEO técnico: canonical, `robots.txt`, sitemap, Open Graph, Twitter Cards y datos estructurados JSON-LD (`Person`).
+- Imágenes optimizadas (WebP) y caché de estáticos configurada para Vercel.
+- Diseño oscuro con animaciones; se desactivan con `prefers-reduced-motion`.
+
+## Stack
+
+- [Astro 4](https://astro.build/) en modo `hybrid`, con adaptador de Vercel (serverless).
+- Tailwind CSS 3 e iconos con `astro-icon`.
+- Node.js 26 (ver `engines` en `package.json`).
+
+## Puesta en marcha
+
+Requisitos: Node.js 26 y npm.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev        # servidor local en http://localhost:4321
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Comandos principales:
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Comando            | Acción                                              |
+| :----------------- | :-------------------------------------------------- |
+| `npm run dev`      | Servidor de desarrollo                              |
+| `npm run build`    | Comprueba tipos (`astro check`) y genera la web     |
+| `npm run preview`  | Previsualiza el build                               |
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Variables de entorno
 
-## 🚀 Project Structure
+Crea un fichero `.env` en la raíz (no se versiona) con:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+GMAIL_USER=tu-correo@gmail.com
+GMAIL_APP_PASSWORD=contraseña-de-aplicacion
+DEEPSEEK_API_KEY=tu-clave-de-deepseek
+```
+
+- `GMAIL_USER` y `GMAIL_APP_PASSWORD` son necesarias para el formulario de contacto (`src/pages/api/contact.ts`).
+- `DEEPSEEK_API_KEY` es necesaria para el asistente R.AI (`src/pages/api/chat.ts`).
+
+## Estructura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/   Secciones y componentes (Header, Projects, Experience, Chatbot…)
+├── layouts/      Layout.astro: <head>, metadatos SEO y estilos globales
+├── pages/
+│   ├── index.astro     Página principal
+│   └── api/            Endpoints: contact.ts y chat.ts
+└── icons/        Iconos SVG como componentes
+public/           Imágenes, PDFs y robots.txt
+scripts/          Script de postbuild para el runtime de Vercel
+vercel.json       Cabeceras de caché
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Despliegue
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+El proyecto se despliega automáticamente en **Vercel** al hacer push a `master`. El script `postbuild` ajusta la runtime de las funciones generadas.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## SEO
 
-## 🧞 Commands
+- Dominio canónico: `https://www.rohdev.es` (el dominio sin `www` redirige a esa URL).
+- Sitemap: `https://www.rohdev.es/sitemap-index.xml`
+- Búsqueda por nombre: los datos estructurados `Person` incluyen el nombre completo y variantes (`alternateName`).
 
-All commands are run from the root of the project, from a terminal:
+## Contacto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Web: [rohdev.es](https://www.rohdev.es/)
+- LinkedIn: [ruben-onsurbe-heredia](https://www.linkedin.com/in/ruben-onsurbe-heredia-a7895a253/)
+- GitHub: [RubenOnsurbe](https://github.com/RubenOnsurbe)
