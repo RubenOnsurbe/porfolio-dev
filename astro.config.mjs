@@ -7,7 +7,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rohdev.es',
+  site: 'https://www.rohdev.es',
   output: 'hybrid',
   adapter: vercel({ maxDuration: 60 }),
   integrations: [tailwind(), icon(), sitemap()]
