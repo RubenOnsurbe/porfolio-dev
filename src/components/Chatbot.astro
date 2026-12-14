@@ -236,16 +236,16 @@
     left: 0;
     top: 0;
     width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.6), transparent);
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.6), transparent) top / 100% 1px no-repeat;
     animation: cb-window-scan 4s linear infinite;
     z-index: 1;
     pointer-events: none;
   }
   @keyframes cb-window-scan {
-    0% { top: 0; opacity: 1; }
+    0% { transform: translateY(0); opacity: 1; }
     90% { opacity: 0.5; }
-    100% { top: 100%; opacity: 0; }
+    100% { transform: translateY(100%); opacity: 0; }
   }
 
   /* ====== HUD Corner decorations ====== */
